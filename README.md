@@ -1,8 +1,7 @@
 # LaTeX template for the AGF courses at UNIS
 
-This LaTeX template should help students writing their reports in a common style/layout and merging them together easily.
-This is being achieved by the use of the _subfiles_ package.
-The structure of the template also ensures that there will be no conflicts regarding images or TeX files with the same name, since every report chapter (located in a _studentxx_ directory) is in its own self-contained environment.
+This LaTeX template should help students writing their reports in a common style/layout and merging them together easily. This is being achieved through the use of the _subfiles_ package. 
+The structure of the template also ensures that there will be no conflicts regarding images or TeX files with the same name since every report chapter (located in a _studentxx_ directory) is in its own self-contained environment.
 Only the labels and references must be unique. That will be handled by a labeling system which should be given by the editors.
 
 More details can be found in the README pdf file.
@@ -31,9 +30,22 @@ If the students have material which shall go in the appendix, this should be put
 ## Editors / Final report
 The editors only use the content of the _master_ directory.
 Besides the _main.tex_ file one can find the _agf-latex.cls_ and _agf-latex.sty_ which both contain the backbone of the template and don't need to be touched any further.
-Also, a file for creating the titlepage (_titlepage.tex_) as well as a configuration file (_config.tex_) can be found here.
-The commands for the titlepage can be set in the configuration file.
+Also, a file for creating the title page (_titlepage.tex_) as well as a configuration file (_config.tex_) can be found here.
+The commands for the title page can be set in the configuration file.
 In there, also other options for reviewing or editing can be switched on or off by either commenting them out or uncommenting them.
 The single reports of the students have to be included in the _main.tex_ inside the _master_ directory with the command `\subfile{../studentxx/main}`.
 The same yields for appendices in the respective environment at the end of _main.tex_.
 In the end, the final report can be compiled by calling the makefile with `make latex d=master`. The option `d=master` is optional.
+
+
+
+----
+
+### Contribution guidelines ###
+Any improvements are highly appreciated. Herefore, please talk to the authors and/or send a pull-request.
+If the suggestions seem to include helpful imrpovements, they will be implemented in the existing template.
+Besides that, every group can feel free to clone or download the repository and modify it locally according to their purposes.
+
+
+### Who do I talk to? ###
+The author is [Markus Ritschel](mailto:kontakt@markusritschel.de) and can be addressed via [e-mail](mailto:kontakt@markusritschel.de).
