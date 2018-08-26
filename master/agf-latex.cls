@@ -9,6 +9,7 @@
 \PassOptionsToPackage{colorlinks=true}{hyperref}
 
 \DeclareOption{onecolumn}{\OptionNotUsed}
+\DeclareOption{twocolumn}{\OptionNotUsed}
 \DeclareOption{oneside}{}
 \DeclareOption{twoside}{}
 
@@ -41,7 +42,7 @@
 \ProcessOptions\relax
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 
-
+% Base class for this template
 \LoadClass[\@@ptsize, cleardoublepage=empty]{scrreprt}
 
 %\KOMAoptions{DIV=9}
@@ -51,6 +52,7 @@
 % Draft options %
 %%%%%%%%%%%%%%%%%
 \RequirePackage[nostamp]{draftwatermark}
+% set options for watermark
 \SetWatermarkText{\MakeUppercase{Draft}}
 \SetWatermarkScale{1.2}
 \SetWatermarkColor[gray]{0.9}
@@ -58,6 +60,7 @@
 \SetWatermarkAngle{45}	
 %================
 \RequirePackage[switch, modulo]{lineno}
+% set options for line numbering
 \modulolinenumbers[2]
 \renewcommand\thelinenumber{\color{red}\arabic{linenumber}}
 \makeatletter
@@ -199,7 +202,7 @@
 
 \linespread{1.075}
 %===================
-% Set spaces before/after
+% Set spaces before and after
 \RedeclareSectionCommand[
 	beforeskip=0pt, 
 	afterskip=3\baselineskip
@@ -234,6 +237,7 @@
 %\renewcommand*\thesubsubsection{\thesubsection\,\alph{subsubsection}}
 %%%%%%%%%%%%%%%%%%%%
 
+\RequirePackage{blindtext}
 
 \RequirePackage[all]{nowidow}
 %\clubpenalties 	3 10000 150 0 	% unterbindet Schusterjungen
