@@ -1,12 +1,12 @@
 # LaTeX template for the AGF courses at UNIS
 
-This LaTeX template should help students writing their reports in a common style/layout and merging them together easily. This is being achieved through the use of the _subfiles_ package. 
+This LaTeX template should help students writing their reports in a common style/layout and merging them together easily. This is being achieved through the use of the _subfiles_ package.
 The structure of the template also ensures that there will be no conflicts regarding images or TeX files with the same name since every report chapter (located in a _studentxx_ directory) is in its own self-contained environment.
 Only the labels and references must be unique. That will be handled by a labeling system which should be given by the editors.
 
 More details can be found in the README pdf file.
 
-The template can be either downloaded or cloned from the [public repository](https://bitbucket.org/markusritschel/unis-agf-latex-template/) or used from the UNIS server.
+The template can be either downloaded or cloned from this [public repository](https://bitbucket.org/markusritschel/unis-agf-latex-template/) or used from the UNIS server.
 
 ## Structure of the template
 The repository contains besides the READMEs two folders (_master_ and _studentxx_) and a _Makefile_.
