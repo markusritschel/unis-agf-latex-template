@@ -42,10 +42,10 @@ In the end, the final report can be compiled by calling the makefile with `make 
 ----
 
 ### Contribution guidelines ###
-Any improvements are highly appreciated. Herefore, please talk to the authors and/or send a pull-request.
-If the suggestions seem to include helpful imrpovements, they will be implemented in the existing template.
+Any improvements are highly appreciated. Therefore, please talk to the authors and/or send a pull request.
+If the suggestions seem to include helpful improvements, they will be implemented in the existing template.
 Besides that, every group can feel free to clone or download the repository and modify it locally according to their purposes.
 
 
 ### Who do I talk to? ###
-The author is [Markus Ritschel](mailto:kontakt@markusritschel.de) and can be addressed via [e-mail](mailto:kontakt@markusritschel.de).
+The author is Markus Ritschel and can be addressed via [e-mail](mailto:kontakt@markusritschel.de).
