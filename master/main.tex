@@ -29,8 +29,8 @@
 \hypersetup{
 	pdftitle={\Title},
 	pdfauthor={\Authors},
-	pdfsubject = {\CourseDescription},
-	pdfkeywords = {\Keywords},
+	pdfsubject={\CourseDescription},
+	pdfkeywords={\Keywords},
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -48,6 +48,7 @@
 
 \begin{document}
 \renewcommand{\onlyinsubfile}[1]{}
+\renewcommand{\onlyinmaster}[1]{#1}
 
 
 %========================================
@@ -82,9 +83,9 @@
 % include the appendices here
 \cleardoublepage
 \part*{Appendices}
+\addcontentsline{toc}{chapter}{Appendices}
 \begin{appendices}
-   \chapter{Studenxx's appendix}
-	\subinput{../studentxx/appendix}
+    \addappendix{studentxx}
 \end{appendices}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

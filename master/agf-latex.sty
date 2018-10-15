@@ -189,10 +189,35 @@
 % - enclose subfile in refsection environment
 % ========================================
 \newcommand{\onlyinsubfile}[1]{#1}
+\newcommand{\onlyinmaster}[1]{}
+
 \newcommand*{\subinput}[1]{\input{#1}}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\newcommand*{\addappendix}[1]{%
+	\onlyinsubfile{
+		\appendix
+		\chapter{Appendix}%
+		\input{appendix}%
+	}
+	\onlyinmaster{
+		\chapter{\nameref{#1:report}}%
+		\vspace{-3\baselineskip}%
+		\large{Appendix to \cref{#1:report}}
+		\vspace{1.5\baselineskip}%
+		\graphicspath{{../#1/images/}}%
+		\input{../#1/appendix}%
+	}
+}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \makeatletter
 \let\org@subfile\subfile
+\let\org@addappendix\addappendix
 % define subinput and subinclude
 \newcommand{\printreferences}{\printbibliography[title={References}]}
 \renewcommand*{\subfile}[1]{%
@@ -202,6 +227,7 @@
 	% redefine image path for each subfile-directory
 	\graphicspath\expandafter{\expandafter{\filename@area images/}}%
 	% adjust path for subinput
+	\renewcommand*{\addappendix}[1]{}% deactivate addappendix for included appendix file
 	\renewcommand*{\subinput}[1]{%
 		\expandafter%
 		\input\expandafter{\expandafter\filename@area ##1}%
@@ -212,27 +238,20 @@
 		\org@subfile{#1}%
 	\end{refsection}%
 	\newpage%
+	\renewcommand*{\addappendix}[1]{\org@addappendix{##1}}% reactivate addappendix
 }
 \makeatother
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 
 
 %%%%%%%%%%%%%%%%%%%%%%%
 % Multiple appendices %
 %%%%%%%%%%%%%%%%%%%%%%%
 \RequirePackage{appendix}
-\newcommand{\subappendix}[1]{
-        \onlyinsubfile{
-        \appendix
-%     	\begin{appendices}
-			\chapter{Appendix}%
-			\subinput{#1}
-%		\end{appendices}
-		}
-}
+% \newcommand*{\appendixcha}[1]{}
+
 %%%%%%%%%%%%%%%%%%%%%%%
-
-
 
 
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
