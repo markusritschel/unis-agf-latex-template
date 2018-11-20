@@ -239,7 +239,7 @@
 
 \RequirePackage{blindtext}
 
-\RequirePackage[all]{nowidow}
+\RequirePackage[defaultlines=3,all]{nowidow}
 %\clubpenalties 	3 10000 150 0 	% unterbindet Schusterjungen
 %\widowpenalties 3 10000 150 0 		% unterbindet Hurenkinder
 \displaywidowpenalty = 10000

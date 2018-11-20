@@ -1,12 +1,13 @@
 # LaTeX template for the AGF courses at UNIS
 
-This LaTeX template should help students writing their reports in a common style/layout and merging them together easily. This is being achieved through the use of the _subfiles_ package.
-The structure of the template also ensures that there will be no conflicts regarding images or TeX files with the same name since every report chapter (located in a _studentxx_ directory) is in its own self-contained environment.
-Only the labels and references must be unique. This will be handled by a labeling system which should be given by the editors.
+This LaTeX template should help students writing their reports in a common style/layout and merging them together easily.
+This is being achieved by the use of the _subfiles_ package.
+The structure of the template also ensures that there will be no conflicts regarding images or TeX files with the same name, since every report chapter (located in a _studentxx_ directory) is in its own self-contained environment.
+Only the labels and references must be unique. That will be handled by a labeling system which should be given by the editors.
 
 More details can be found in the README pdf file.
 
-The template can be either downloaded or cloned from the [public repository](https://bitbucket.org/markusritschel/unis-agf-latex-template/).
+The template can be either downloaded or cloned from the [public repository](https://bitbucket.org/markusritschel/unis-agf-latex-template/) or used from the UNIS server.
 
 ## Structure of the template
 The repository contains besides its README files two folders (_master_ and _studentxx_) and a _Makefile_.
@@ -15,7 +16,8 @@ Compiling of the respective report parts can be done with the makefile by callin
 The makefile has also routines to `compress` the created pdf file and to `cleanup` auxiliary files.
 
 ## Students / Single reports
-Students write their reports in a new _studentxx_ directory. Just copy the _studentxx_ directory from the repository and rename it according to a system which should be set by the editors.
+Students write their reports in a new _studentxx_ directory. 
+Just copy the _studentxx_ directory from the repository and rename it according to a system which should be set by the editors.
 However, for compiling the LaTeX code, the directory _master_ in the main directory must be available, since the _main.tex_ file in each _studentxx_ subdirectory refers to it.
 Each student directory contains an _images_ subdirectory where all the graphics should be moved to.
 Besides that, a _bibliography.bib_ file which contains all the references for the respective chapter in [BibTeX format](http://www.bibtex.org/) as well as the _main.tex_ file where all the LaTeX content goes in.
