@@ -7,7 +7,7 @@ Only the labels and references must be unique. That will be handled by a labelin
 
 More details can be found in the README pdf file.
 
-The template can be either downloaded or cloned from the [public repository](https://bitbucket.org/markusritschel/unis-agf-latex-template/) or used from the UNIS server.
+The template can be either downloaded or cloned from the [public repository](https://github.com/markusritschel/unis-agf-latex-template) or used from the UNIS server.
 
 ## Structure of the template
 The repository contains besides its README files two folders (_master_ and _studentxx_) and a _Makefile_.
@@ -48,4 +48,4 @@ Besides that, every group can feel free to clone or download the repository and 
 
 
 ### Who do I talk to? ###
-The author is Markus Ritschel and can be addressed via [e-mail](mailto:kontakt@markusritschel.de).
+The author is Markus Ritschel and can be addressed via [e-mail](mailto:git@markusritschel.de).
