@@ -51,12 +51,12 @@
 %%%%%%%%%%%%%%%%%
 % Draft options %
 %%%%%%%%%%%%%%%%%
-\RequirePackage[nostamp]{draftwatermark}
+\RequirePackage[]{draftwatermark}
 % set options for watermark
 \SetWatermarkText{\MakeUppercase{Draft}}
 \SetWatermarkScale{1.2}
 \SetWatermarkColor[gray]{0.9}
-\SetWatermarkColor[rgb]{1,.9,.9}
+% \SetWatermarkColor{red!50}
 \SetWatermarkAngle{45}	
 %================
 \RequirePackage[switch, modulo]{lineno}
