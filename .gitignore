@@ -1,2 +1,28 @@
 Todo.txt
 *_final.pdf
+
+# LaTeX build artifacts
+*.pdf
+*.log
+*.blg
+*.aux
+*.bbl
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.run.xml
+*-blx.blg
+*-blx.bib
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
