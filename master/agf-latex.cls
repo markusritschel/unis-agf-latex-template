@@ -77,7 +77,8 @@
 % Bibliography & Citation %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 \RequirePackage[
-	backend=biber,
+	backend=bibtex8,
+	bibencoding=utf8,
 %	backref=true,					% set this to false for final 
 	citestyle=authoryear,
 	dashed=false,

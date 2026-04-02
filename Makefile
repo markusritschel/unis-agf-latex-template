@@ -25,10 +25,7 @@ d = master
 
 compile:
 	@cd ${d}; \
-	xelatex -shell-escape main.tex; \
-	biber main; \
-	xelatex -shell-escape main.tex; \
-	xelatex -shell-escape main.tex;
+	tectonic main.tex;
 
 latex: compile cleanup
 	mv ${d}/main.pdf ${d}_final.pdf
