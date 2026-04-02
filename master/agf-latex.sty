@@ -89,8 +89,6 @@
 \numberwithin{equation}{chapter}
 
 \RequirePackage{amsfonts}
-%\RequirePackage{amsthm}
-\RequirePackage{amssymb}
 \RequirePackage{nicefrac}
 \RequirePackage{bm}
 \RequirePackage{chemformula}
@@ -182,6 +180,7 @@
 %%%%%%%%%%%%%%%%%%%%%%
 \RequirePackage{adjustbox}
 \RequirePackage{verbatimbox}
+% Geometry options can be set via [working] document class option in agf-latex.cls
 \RequirePackage{geometry}
 \RequirePackage{lscape}
 %%%%%%%%%%%%%%%%%%%%%%
@@ -283,16 +282,18 @@
 	figwidth=7cm,
 	figheight=5cm
 ]{todonotes}
-\RequirePackage[]{showkeys}
+% Margin labels: disabled by default for cleaner drafts
+% Enable with [debug] option to show label names in margins for debugging references
+\ifMyDebugMode
+	\RequirePackage[]{showkeys}
+\else
+	\RequirePackage[final]{showkeys}
+\fi
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% DISABLE for final version:
-%% ----------------------------
-\addtolength{\paperwidth}{5cm}
-\addtolength{\hoffset}{2.5cm}
-\addtolength{\marginparwidth}{2.5cm}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Draft margin adjustment note:
+% To increase margins for draft annotations, use the [working] document class option
+% Example: \documentclass[12pt, working]{../master/agf-latex}
 
 
 

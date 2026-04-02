@@ -9,11 +9,14 @@
 % - demo:												%
 %	  omits images for faster compilation				%
 % - working:											%
-%	  backreferences in Bibliography + Watermark		%
-% - final												%
+%	  backreferences in Bibliography + draft watermark	%
+% - debug:  (can be combined with working)				%
+%	  enlarges margins and shows margin labels			%
+%	  useful for debugging references					%
+% - final:  (overrides working/debug)					%
 %	  disables todonotes, keylabels, backrefs, watermark%
-% - print												%
-%		hide links (still active, but black)			%
+% - print:  (can be combined with others)				%
+%	  hide links (still active, but black)				%
 % ===================================================== %
 % Last edited: June, 2018 by Markus Ritschel				%
 % kontakt@markusritschel.de								%
@@ -23,7 +26,7 @@
 
 %                 change here
 %                      V
-\documentclass[12pt, demo, oneside]{../master/agf-latex}
+\documentclass[12pt, working, oneside]{../master/agf-latex}
 \usepackage{../master/agf-latex}
 \listfiles                                 % writes all used files (packages etc.) into the log file
 

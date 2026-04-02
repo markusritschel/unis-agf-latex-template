@@ -39,6 +39,41 @@ The same yields for appendices in the respective environment at the end of _main
 In the end, the final report can be compiled by calling the makefile with `make latex d=master`. The option `d=master` is the default value and therefore optional.
 
 
+## Troubleshooting
+
+### Common Issues and Solutions
+
+**Compilation fails with "file not found" errors**
+- Ensure the `master/` directory is present in the main directory. Student directories must be siblings to `master/`, not nested inside it.
+- When compiling from a student directory, it relies on relative paths to find the master configuration files.
+
+**Images don't display or file not found errors in images/**
+- Place all images in the `images/` subdirectory of your student folder.
+- Use `\includegraphics{imagefilename}` without the path prefix—the template automatically handles the path resolution.
+- Verify image filenames match exactly (case-sensitive on Linux systems).
+
+**Bibliography/References don't appear**
+- Ensure your `bibliography.bib` file exists in your student directory and is in proper BibTeX format.
+- Check that you're using citation commands like `\cite{cite-key}` or `\parencite{cite-key}` in your document.
+- After modifying the .bib file, delete auxiliary files and recompile: `make cleanup` then `make latex d=studentxx`.
+
+**Path issues when including files with \subinput**
+- Use relative paths within your student directory: `\subinput{section1}` (not `../section1`).
+- Subdirectories are supported: `\subinput{sections/introduction}`.
+
+**Appendix appears in wrong location or shows incorrect chapter reference**
+- In subfiles: Use `\addappendix{studentid}` where `studentid` matches your directory identifier (e.g., `student01`).
+- In the master document: The appendix will be automatically formatted with a cross-reference to the associated report.
+
+**Watermark "Draft" appears even on final version**
+- Compile with the `[final]` document class option to disable draft watermarks and line numbering.
+- Edit `master/main.tex` and change `\documentclass{../master/agf-latex}` to `\documentclass[final]{../master/agf-latex}`.
+
+**Bibliography backreferences missing (page numbers where citations appear)**
+- Backreferences are enabled by default when using the `[working]` option.
+- To see page references where each bibliography entry is cited, ensure you're using `\documentclass[working]{../master/agf-latex}`.
+- With `[final]` option, backreferences are disabled for a clean final version.
+
 ----
 
 ### Contribution guidelines ###

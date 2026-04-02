@@ -2,6 +2,28 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{\myClassName}[2026/04/02 LaTeX document class for UNIS AGF reports]
 
+%%%%%%%%%%%%%%%%%%%
+% Debug mode flag %
+%%%%%%%%%%%%%%%%%%%
+\newif\ifMyDebugMode
+\MyDebugModefalse
+% Flag will be automatically set when [debug] option is processed
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Default Page Geometry  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Set explicit default geometry to ensure consistent page layout
+% This ensures backreferences point to correct positions
+\PassOptionsToPackage{%
+	a4paper,
+	left=25mm,
+	right=25mm,
+	top=25mm,
+	bottom=25mm,
+	marginparwidth=52.5mm,
+	marginparsep=10mm
+}{geometry}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 % Document class options %
 %%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -22,8 +44,19 @@
 \DeclareOption{working}{
 %	\linenumbers
 	\PassOptionsToPackage{backref=true}{biblatex}
-%	\PassOptionsToPackage{paperwidth=545pt, inner=100pt, outer=100pt, showframe}{geometry}
 	\PassOptionsToPackage{stamp}{draftwatermark}
+	}
+\DeclareOption{debug}{
+	% Set debug mode flag for showkeys
+	\MyDebugModetrue
+	% Enlarge margins for annotations and show margin labels for debugging references
+	% Can be combined with working: [working, debug] or [debug, working]
+	% Original values: +5cm to paperwidth (210→260mm), +2.5cm to marginparwidth
+	\PassOptionsToPackage{
+		paperwidth=260mm,
+		marginparwidth=105mm,
+		hoffset=25mm
+	}{geometry}
 	}
 \DeclareOption{print}{
 	\PassOptionsToPackage{hidelinks}{hyperref}
@@ -76,14 +109,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Bibliography & Citation %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Bibliography backend: using biber for modern Unicode support and reliability
-% Note: Biber is more modern than bibtex8 (from 2008) with better UTF-8 handling
-% To use biber, ensure it's available in your TeX distribution
-% For now, using bibtex8 for compatibility with Tectonic environment
+% Bibliography & Citation %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Bibliography backend: using bibtex8 for compatibility with Tectonic environment
+% Note: bibtex8 has limited backref support compared to biber
+% Backreferences controlled via [working] and [final] document class options below
 \RequirePackage[
 	backend=bibtex8,
 	bibencoding=utf8,
-%	backref=true,					% set this to false for final 
 	citestyle=authoryear,
 	dashed=false,
 	defernumbers=true,
@@ -118,6 +151,15 @@
 {\multicitedelim}
 {\usebibmacro{postnote}}
 \renewcommand{\parencite}{\myparencite}
+% Ensure standard \cite command also creates proper anchors for backreferences
+\DeclareCiteCommand{\cite}
+{\usebibmacro{prenote}}
+{%
+    \usebibmacro{citeindex}%
+    \usebibmacro{cite}%
+}
+{\multicitedelim}
+{\usebibmacro{postnote}}
 %==============================================
 % adjust footcite
 \DeclareCiteCommand{\myfootcite}[\mkbibfootnote] 
