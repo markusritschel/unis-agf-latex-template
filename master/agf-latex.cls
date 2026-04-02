@@ -1,6 +1,6 @@
 \def\myClassName{../master/agf-latex}
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{\myClassName}
+\ProvidesClass{\myClassName}[2026/04/02 LaTeX document class for UNIS AGF reports]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 % Document class options %
@@ -76,6 +76,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Bibliography & Citation %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Bibliography backend: using biber for modern Unicode support and reliability
+% Note: Biber is more modern than bibtex8 (from 2008) with better UTF-8 handling
+% To use biber, ensure it's available in your TeX distribution
+% For now, using bibtex8 for compatibility with Tectonic environment
 \RequirePackage[
 	backend=bibtex8,
 	bibencoding=utf8,
@@ -98,6 +102,8 @@
 	url=true,
 	urldate=short
 ]{biblatex}
+% Bibliography customization: Uses author-year style with custom parencite and footcite
+% See implementation below for citation command modifications
 %https://tex.stackexchange.com/questions/130228/two-styles-in-biblatex-with-textcite-author-year-and-author-year/130257#130257
 %==============================================
 % adjust parencite to have a comma in between
@@ -238,7 +244,7 @@
 %\renewcommand*\thesubsubsection{\thesubsection\,\alph{subsubsection}}
 %%%%%%%%%%%%%%%%%%%%
 
-\RequirePackage[english,norsk]{babel}
+\RequirePackage[norsk,english]{babel}
 \RequirePackage{blindtext}
 
 \RequirePackage[defaultlines=3,all]{nowidow}

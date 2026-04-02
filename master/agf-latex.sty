@@ -5,21 +5,20 @@
 %%%%%%%%%%%%%%%
 % Typesetting %
 %%%%%%%%%%%%%%%
-%\RequirePackage[utf8]{inputenc}	% from now on, compile with lualatex instead of pdflatex
-%\usepackage[T1]{fontenc}			% use fontspec and lualatex instead
+% Using fontspec with lualatex for UTF-8 support
 \RequirePackage{fontspec}
 \RequirePackage{microtype}	 		% adjust the font spacings aesthetically
 \RequirePackage{textcomp} 			% Euro sign etc.
-%\usepackage{lmodern} 				% Mediäval numbers can be achieved with \oldstylenums{0123456789}
-%\usepackage{MinionPro} 			% optional: onlytext
-%\usepackage[sc, osf]{mathpazo}		% Use the Palatino font
-%\usepackage[]{hfoldsty}
-\usepackage[]{libertine}			% Use Libertine font type
+% \RequirePackage{lmodern} 				% Mediäval numbers can be achieved with \oldstylenums{0123456789}
+% \RequirePackage{MinionPro} 			% optional: onlytext
+% \RequirePackage[sc, osf]{mathpazo}		% Use the Palatino font
+% \RequirePackage[]{hfoldsty}
+\RequirePackage[]{libertine}			% Use Libertine font type
 %\setmainfont[
 %%BoldFont=BaskervilleBook-Medium,
 %%BoldItalicFont=BaskervilleBook-MedItalic,
 %]{Adobe Devanagari}
-\usepackage[libertine]{newtxmath}
+\RequirePackage[libertine]{newtxmath}
 \RequirePackage[
 %	style=french,	 				% german, french
 %	german=guillemets,	 			% guillemets, quotes, 
@@ -30,11 +29,11 @@
 
 \RequirePackage{subfiles}			% add subfile functionality
 
-\usepackage{enumitem}
-\usepackage{multicol}
-\usepackage{multirow}
-\usepackage{hhline}
-\usepackage{colortbl}
+\RequirePackage{enumitem}
+\RequirePackage{multicol}
+\RequirePackage{multirow}
+\RequirePackage{hhline}
+\RequirePackage{colortbl}
 
 %%%%%%%%%%%%%%%%%%%%%%%%
 % Abstract environment %
@@ -72,10 +71,10 @@
 \RequirePackage[dvipsnames]{xcolor}
 %%%%%%%%%%%%%%%%%%%%%%%%
 
-%\usepackage{adjustbox}
-%\usepackage[graphicx]{realboxes}
-%\usepackage{float}
-%\restylefloat*{figure}
+% \RequirePackage{adjustbox}
+% \RequirePackage[graphicx]{realboxes}
+% \RequirePackage{float}
+% \restylefloat*{figure}
 \RequirePackage{capt-of}
 
 
@@ -157,20 +156,24 @@
 %%%%%%%%%%%%%%%%%%%%%
 % Code highlighting %
 %%%%%%%%%%%%%%%%%%%%%
-%\RequirePackage{minted}
-%\BeforeBeginEnvironment{minted}{\bigskip}
-%\AfterEndEnvironment{minted}{\bigskip}
-%
-%\definecolor{CodeBG}{rgb}{0.95, 0.95, 0.95}
-%\setminted{
-%	frame=lines,
-%	framesep=3mm,
-%	baselinestretch=1.2,
-%	bgcolor=CodeBG,
-%	tabsize=4,
-%	breaklines,	
-%}
-%\setminted[python,matlab]{linenos}
+% Note: Code highlighting with minted can be enabled by adding:
+% \RequirePackage{minted}
+% and configuring minted options as needed.
+
+% \RequirePackage{minted}
+% \BeforeBeginEnvironment{minted}{\bigskip}
+% \AfterEndEnvironment{minted}{\bigskip}
+
+% \definecolor{CodeBG}{rgb}{0.95, 0.95, 0.95}
+% \setminted{
+% 	frame=lines,
+% 	framesep=3mm,
+% 	baselinestretch=1.2,
+% 	bgcolor=CodeBG,
+% 	tabsize=4,
+% 	breaklines,	
+% }
+% \setminted[python,matlab]{linenos}
 %%%%%%%%%%%%%%%%%%%%%
 
 
@@ -179,20 +182,21 @@
 %%%%%%%%%%%%%%%%%%%%%%
 \RequirePackage{adjustbox}
 \RequirePackage{verbatimbox}
-\RequirePackage[
-%bottom=3cm, top=2.5cm, left=2cm, right=2cm, bindingoffset=10mm
-]{geometry}
-\RequirePackage[]{lscape}
+\RequirePackage{geometry}
+\RequirePackage{lscape}
 %%%%%%%%%%%%%%%%%%%%%%
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% redefine subfile command to
-% - add \addbibresource in subfiles
-% - adjust \graphicspath
-% - add \subinput and \subinclude
-% - enclose subfile in refsection environment
-% ========================================
+% Redefine subfile and appendix handling %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% This section modifies the subfiles package to:
+% - Automatically load bibliography from student directories
+% - Adjust graphicspath for relative image references
+% - Provide \subinput command for including local files
+% - Encapsulate subfiles in separate reference sections
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Commands to control inclusion based on context (subfile vs. master)
 \newcommand{\onlyinsubfile}[1]{#1}
 \newcommand{\onlyinmaster}[1]{}
 
@@ -200,6 +204,10 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \makeatletter
+% \addappendix{id} — Include appendix from student subdirectory
+% In subfile mode: creates a standard Appendix chapter from appendix.tex
+% In master mode: creates an Appendix section linked to the student's report
+% Manages image paths and file references automatically
 \newcommand*{\addappendix}[1]{%
 	\onlyinsubfile{
 		\appendix
@@ -221,7 +229,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%\printreferences — Output bibliography with title "References"
+% Can be overridden in refsections to use different heading styles%%%%%%%%%%
 \makeatletter
 \let\org@subfile\subfile
 \let\org@addappendix\addappendix
@@ -280,9 +289,9 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% DISABLE for final version:
 %% ----------------------------
-%\addtolength{\paperwidth}{5cm}
-%\addtolength{\hoffset}{2.5cm}
-%\addtolength{\marginparwidth}{2.5cm}
+\addtolength{\paperwidth}{5cm}
+\addtolength{\hoffset}{2.5cm}
+\addtolength{\marginparwidth}{2.5cm}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
