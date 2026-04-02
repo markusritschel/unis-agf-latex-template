@@ -238,6 +238,7 @@
 %\renewcommand*\thesubsubsection{\thesubsection\,\alph{subsubsection}}
 %%%%%%%%%%%%%%%%%%%%
 
+\RequirePackage[english,norsk]{babel}
 \RequirePackage{blindtext}
 
 \RequirePackage[defaultlines=3,all]{nowidow}
