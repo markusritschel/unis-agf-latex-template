@@ -111,8 +111,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Bibliography & Citation %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Bibliography backend: using bibtex8 for compatibility with Tectonic environment
-% Note: bibtex8 has limited backref support compared to biber
+% Bibliography backend: bibtex8 (handled internally by Tectonic — no external tool, no version mismatch)
+% Note: biber is incompatible with Tectonic's bundled biblatex version.
 % Backreferences controlled via [working] and [final] document class options below
 \RequirePackage[
 	backend=bibtex8,
@@ -185,6 +185,52 @@
 \setlength\bibitemsep{1\itemsep}
 \setlength\bibhang{25pt}
 %\defbibheading{bibliography}{\section*{Bibliography}}
+%==============================================
+% Workaround: bibtex8 does not write \name{labelname} to .bbl
+% (4x "You can't mess with entries here" at biblatex.bst:2148).
+% Patch cite and textcite bibmacros to fall back to 'author' name
+% list when labelname is absent, instead of showing the title.
+\renewbibmacro*{cite}{%
+  \iffieldundef{shorthand}
+    {\ifthenelse{\ifnameundef{labelname}\OR\iffieldundef{labelyear}}
+       {\ifnameundef{author}
+          {\usebibmacro{cite:label}%
+           \setunit{\printdelim{nonameyeardelim}}}
+          {\printnames[labelname]{author}%
+           \setunit{\printdelim{nameyeardelim}}}}
+       {\printnames{labelname}%
+        \setunit{\printdelim{nameyeardelim}}}%
+     \usebibmacro{cite:labeldate+extradate}}
+    {\usebibmacro{cite:shorthand}}}
+\renewbibmacro*{textcite}{%
+  \ifnameundef{labelname}
+    {\ifnameundef{author}
+       {\iffieldundef{shorthand}
+          {\usebibmacro{cite:label}%
+           \setunit{%
+             \global\booltrue{cbx:parens}%
+             \printdelim{nonameyeardelim}\bibopenparen}%
+           \ifnumequal{\value{citecount}}{1}
+             {\usebibmacro{prenote}}
+             {}%
+           \usebibmacro{cite:labeldate+extradate}}
+          {\usebibmacro{cite:shorthand}}}
+       {\printnames[labelname]{author}%
+        \setunit{%
+          \global\booltrue{cbx:parens}%
+          \printdelim{nameyeardelim}\bibopenparen}%
+        \ifnumequal{\value{citecount}}{1}
+          {\usebibmacro{prenote}}
+          {}%
+        \usebibmacro{citeyear}}}
+    {\printnames{labelname}%
+     \setunit{%
+       \global\booltrue{cbx:parens}%
+       \printdelim{nameyeardelim}\bibopenparen}%
+     \ifnumequal{\value{citecount}}{1}
+       {\usebibmacro{prenote}}
+       {}%
+     \usebibmacro{citeyear}}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
