@@ -25,7 +25,7 @@ d = master
 
 compile:
 	@cd ${d}; \
-	tectonic main.tex;
+	tectonic main.tex
 
 latex: compile cleanup
 	mv ${d}/main.pdf ${d}_final.pdf
