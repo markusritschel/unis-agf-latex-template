@@ -16,7 +16,10 @@
 	"customizations": {
 		"vscode": {
 			"extensions": [
-				"tomoki1207.pdf"
+				"tomoki1207.pdf",
+				"James-Yu.latex-workshop",
+				"mhutchie.git-graph",
+				"efoerster.texlab"
 			]
 		}
 	}
