@@ -9,6 +9,15 @@ More details can be found in the README pdf file.
 
 The template can be either downloaded or cloned from the [public repository](https://github.com/markusritschel/unis-agf-latex-template) or used from the UNIS server.
 
+## Requirements
+
+The build system uses [Tectonic](https://tectonic-typesetting.github.io/) as the TeX engine. 
+Tectonix downloads and manages all required packages automatically and on-the-fly, so no manual installation of TeX packages is required.
+It also handles bibliography processing internally (via bibtex8) — no separate tools are required.
+
+The easiest way to get a working environment is to use the provided **Dev Container** with VS Code (requires the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)). It automatically installs Tectonic inside an Alpine-based container.
+
+
 ## Structure of the template
 The repository contains besides its README files two folders (_master_ and _studentxx_) and a _Makefile_.
 The single reports get written in a respective copy of the _studentxx_ directory and will be linked/included in the _main.tex_ file inside the _master_ directory later.
